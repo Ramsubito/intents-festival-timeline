@@ -1,0 +1,548 @@
+:root {
+  --bg:      #080c14;
+  --bg2:     #0e1420;
+  --bg3:     #161d2e;
+  --border:  rgba(255,255,255,0.08);
+  --accent:  #00d4cc;
+  --text:    #e4e8f0;
+  --muted:   #7a849a;
+  --green:   #00e87a;
+  --red:     #ff5533;
+  --radius:  10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { height: 100%; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding-bottom: 32px;
+}
+
+/* ── HEADER ───────────────────────────────────────────────── */
+header {
+  background: linear-gradient(160deg, #003d3d 0%, #001a2e 100%);
+  padding: 14px 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.5);
+}
+
+.header-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 10px;
+}
+
+.header-logo {
+  height: 36px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* ── DAY TABS ─────────────────────────────────────────────── */
+.day-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.day-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px 10px;
+  background: rgba(255,255,255,0.06);
+  border: none;
+  border-radius: 8px 8px 0 0;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+  line-height: 1;
+}
+
+.day-tab .day-sub {
+  font-size: 0.65rem;
+  font-weight: 400;
+  opacity: 0.7;
+  margin-top: 3px;
+}
+
+.day-tab.active {
+  background: var(--bg2);
+  color: var(--accent);
+}
+
+.day-tab:not(.active):active {
+  background: rgba(255,255,255,0.1);
+}
+
+/* ── VIEW NAV ─────────────────────────────────────────────── */
+.view-nav {
+  display: flex;
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 84px;
+  z-index: 199;
+}
+
+.view-tab {
+  flex: 1;
+  padding: 13px 6px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.view-tab.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.plan-badge {
+  background: var(--accent);
+  color: #000;
+  border-radius: 20px;
+  padding: 1px 7px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  min-width: 20px;
+  text-align: center;
+}
+
+/* ── MAIN ─────────────────────────────────────────────────── */
+main {
+  padding: 12px;
+}
+
+/* ── STAGE CARD ───────────────────────────────────────────── */
+.stage-card {
+  margin-bottom: 10px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg2);
+}
+
+.stage-header {
+  display: flex;
+  align-items: center;
+  padding: 11px 14px;
+  cursor: pointer;
+  user-select: none;
+  gap: 10px;
+  transition: background 0.15s;
+}
+
+.stage-header:active { background: rgba(255,255,255,0.04); }
+
+.stage-num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.8rem;
+  color: #000;
+  flex-shrink: 0;
+}
+
+.stage-title h3 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.stage-title .stage-host {
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.stage-chevron {
+  margin-left: auto;
+  font-size: 0.7rem;
+  color: var(--muted);
+  transition: transform 0.2s;
+}
+
+.stage-card.collapsed .stage-chevron { transform: rotate(-90deg); }
+
+.stage-acts {
+  border-top: 1px solid var(--border);
+}
+
+.stage-card.collapsed .stage-acts { display: none; }
+
+/* ── ACT ITEM ─────────────────────────────────────────────── */
+.act-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  cursor: pointer;
+  gap: 10px;
+  transition: background 0.12s;
+}
+
+.act-item:last-child { border-bottom: none; }
+.act-item:active { background: rgba(255,255,255,0.04); }
+
+.act-item.selected { background: rgba(0,232,122,0.07); }
+
+.act-time {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 88px;
+  line-height: 1.4;
+}
+
+.act-time span {
+  display: block;
+  font-size: 0.65rem;
+  opacity: 0.6;
+}
+
+.act-name {
+  font-size: 0.85rem;
+  flex: 1;
+  line-height: 1.35;
+}
+
+.act-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.2);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 900;
+  transition: all 0.15s;
+  color: transparent;
+}
+
+.act-item.selected .act-check {
+  background: var(--green);
+  border-color: var(--green);
+  color: #000;
+}
+
+/* ── SCHEDULE VIEW ────────────────────────────────────────── */
+.sched-slot-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+  padding: 10px 4px 4px;
+  border-top: 1px solid var(--border);
+  margin-top: 2px;
+}
+
+.sched-slot-label:first-child { border-top: none; margin-top: 0; }
+
+.sched-act {
+  display: flex;
+  align-items: center;
+  background: var(--bg2);
+  border-radius: 8px;
+  padding: 9px 12px;
+  margin-bottom: 4px;
+  cursor: pointer;
+  gap: 10px;
+  border: 1px solid transparent;
+  transition: all 0.12s;
+}
+
+.sched-act:active { background: var(--bg3); }
+
+.sched-act.selected {
+  background: rgba(0,232,122,0.07);
+  border-color: rgba(0,232,122,0.25);
+}
+
+.sched-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sched-info { flex: 1; min-width: 0; }
+
+.sched-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sched-meta {
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.sched-time {
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  line-height: 1.5;
+  flex-shrink: 0;
+}
+
+.sched-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.2);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+  font-weight: 900;
+  color: transparent;
+  transition: all 0.15s;
+}
+
+.sched-act.selected .sched-check {
+  background: var(--green);
+  border-color: var(--green);
+  color: #000;
+}
+
+/* ── MY PLAN ──────────────────────────────────────────────── */
+
+.plan-day-header {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 16px 2px 6px;
+  border-bottom: 1px solid rgba(0,212,204,0.2);
+  margin-bottom: 8px;
+}
+
+.plan-hour-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 10px 2px 4px;
+  letter-spacing: 0.5px;
+}
+
+/* ── CONFLICT INLINE ──────────────────────────────────────── */
+.plan-act.has-conflict {
+  background: rgba(255, 120, 50, 0.06);
+}
+
+.plan-conflict-block {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255,120,50,0.2);
+}
+
+.pcw-label {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: #ff7832;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  margin-bottom: 4px;
+}
+
+.plan-conflict-with {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 2px;
+  line-height: 1.3;
+}
+
+.pcw-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.toolbar-conflict-count {
+  color: #ff7832;
+  font-weight: 600;
+}
+
+.plan-day-filter {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.plan-day-btn {
+  flex: 1;
+  padding: 8px 4px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg2);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.3px;
+}
+
+.plan-day-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #000;
+}
+
+.plan-day-btn:not(.active):active {
+  background: var(--bg3);
+}
+
+.plan-empty {
+  text-align: center;
+  padding: 48px 24px;
+  color: var(--muted);
+}
+
+.plan-empty-icon { font-size: 2.5rem; margin-bottom: 12px; }
+
+.plan-empty p {
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.plan-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.plan-summary {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.btn-clear {
+  padding: 7px 14px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,85,51,0.4);
+  background: rgba(255,85,51,0.1);
+  color: var(--red);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-clear:active { background: rgba(255,85,51,0.2); }
+
+.plan-act {
+  display: flex;
+  align-items: flex-start;
+  background: var(--bg2);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin-bottom: 6px;
+  gap: 12px;
+  border-left: 4px solid transparent;
+  position: relative;
+}
+
+.plan-act-time {
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  min-width: 86px;
+  line-height: 1.5;
+  padding-top: 1px;
+}
+
+.plan-act-time span {
+  opacity: 0.6;
+}
+
+.plan-act-body { flex: 1; min-width: 0; }
+
+.plan-act-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.plan-act-stage {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.conflict-tag {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 0.65rem;
+  font-weight: 700;
+  background: rgba(255,85,51,0.2);
+  color: var(--red);
+  border: 1px solid rgba(255,85,51,0.4);
+  border-radius: 4px;
+  padding: 2px 7px;
+  letter-spacing: 0.3px;
+}
+
+.plan-act-remove {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 2px 4px;
+  border-radius: 4px;
+  line-height: 1;
+  transition: color 0.15s;
+  flex-shrink: 0;
+}
+
+.plan-act-remove:active { color: var(--red); }
+
+/* ── SCROLLBAR ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 2px; }

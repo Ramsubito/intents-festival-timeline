@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#004444">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Intents Festival 2026</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <div class="header-brand">
+      <img src="Intents_Logo.png" alt="Intents Festival" class="header-logo">
+    </div>
+    <div class="day-tabs" id="dayTabs">
+      <button class="day-tab active" data-day="friday">VIE<span class="day-sub">05/06</span></button>
+      <button class="day-tab" data-day="saturday">SÁB<span class="day-sub">06/06</span></button>
+      <button class="day-tab" data-day="sunday">DOM<span class="day-sub">07/06</span></button>
+    </div>
+  </header>
+
+  <nav class="view-nav" id="viewNav">
+    <button class="view-tab active" data-view="stages">Escenarios</button>
+    <button class="view-tab" data-view="schedule">Horario</button>
+    <button class="view-tab" data-view="myplan">
+      Mi Plan&nbsp;<span class="plan-badge" id="planBadge">0</span>
+    </button>
+  </nav>
+
+  <main id="appContent"></main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

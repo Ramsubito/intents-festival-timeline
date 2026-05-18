@@ -3,21 +3,19 @@
 // ----------------------------------------------------------------
 // Edita este archivo para corregir o actualizar horarios.
 // Formato de tiempo: "HH:MM" (24h)
-// Cada acto tiene: { name, start, end }
-// Los tiempos marcados con // ⚠️ son aproximados por imagen borrosa
 // ================================================================
 
 const STAGE_COLORS = {
-  1:  '#F5A300', // Mainstage - ámbar
-  2:  '#5B8DB8', // Indoor / Dynamite2 - azul acero
-  3:  '#CC2222', // Dynamite / Fanaticz - rojo
-  4:  '#9B59B6', // Fanaticz / Revive - púrpura
-  5:  '#27AE60', // Boombox / Outrageous / Relive - verde
-  6:  '#E67E22', // Energetic - naranja
-  7:  '#F39C12', // Karnaval - dorado
-  8:  '#1ABC9C', // Boombox - turquesa
-  9:  '#3498DB', // Melodica / Uiltje - azul
-  10: '#E91E8B', // Intentscity - rosa
+  1:  '#F5A300',
+  2:  '#5B8DB8',
+  3:  '#CC2222',
+  4:  '#9B59B6',
+  5:  '#27AE60',
+  6:  '#E67E22',
+  7:  '#F39C12',
+  8:  '#1ABC9C',
+  9:  '#3498DB',
+  10: '#E91E8B',
 };
 
 const FESTIVAL_DATA = {
@@ -118,10 +116,10 @@ const FESTIVAL_DATA = {
   },
 
   // ============================================================
-  // SÁBADO 06.06.26
+  // SABADO 06.06.26
   // ============================================================
   saturday: {
-    label: 'Sábado 06/06',
+    label: 'Sabado 06/06',
     stages: [
       {
         id: 1,
@@ -134,14 +132,14 @@ const FESTIVAL_DATA = {
           { name: 'Frontliner - Melodyman LIVE', start: '15:00', end: '15:30' },
           { name: 'DJ Isaac', start: '15:30', end: '16:15' },
           { name: 'D-Sturb - Universe', start: '16:15', end: '16:45' },
-          { name: 'Phuture Noize - Journey', start: '16:45', end: '17:30' },
+          { name: 'Phuture Noize - Journey', start: '16:45', end: '17:45' },
           { name: 'Outsiders', start: '17:45', end: '18:45' },
           { name: 'Rooler', start: '18:45', end: '19:45' },
-          { name: 'Vertile - Anthem Moment', start: '19:45', end: '20:30' },
-          { name: 'Sub Zero Project - Our World LIVE', start: '21:00', end: '21:30' },
-          { name: 'The Saints', start: '21:30', end: '22:00' }, // ⚠️ verify exact slot
+          { name: 'Vertile', start: '19:45', end: '20:25' },
+          { name: 'The Saints - Holy Dreams LIVE', start: '20:30', end: '21:00' },
+          { name: 'Sub Zero Project - Our World LIVE', start: '21:00', end: '22:00' },
           { name: 'D-Block & S-te-Fan - Journey', start: '22:00', end: '23:00' },
-          { name: 'Dynamite LIVE by LekkerFaces', start: '23:00', end: '23:30' },
+          { name: 'Dynamite LIVE by Lekkerfaces, Noxiouz, Satirized & The Dark Horror', start: '23:00', end: '23:40' },
           { name: 'Endshow', start: '23:40', end: '00:00' },
         ],
       },
@@ -152,10 +150,11 @@ const FESTIVAL_DATA = {
         acts: [
           { name: 'Udex', start: '12:00', end: '12:45' },
           { name: 'Oxya', start: '12:45', end: '13:30' },
-          { name: 'Crypsis - Journey', start: '14:00', end: '15:00' },
+          { name: 'Crypsis - Journey', start: '13:30', end: '15:00' },
           { name: 'Radical Redemption vs Regain - The Opening', start: '15:00', end: '16:00' },
+          { name: 'BMBERJCK vs Revelation', start: '16:00', end: '17:00' },
           { name: 'Marshals of Mayhem LIVE', start: '17:00', end: '17:30' },
-          { name: 'Regain vs Nightcraft - Fouldem Two', start: '17:30', end: '18:00' }, // ⚠️ verify
+          { name: 'Regain vs Nightcraft - Forsaken Two', start: '17:30', end: '18:00' },
           { name: 'Radical Redemption vs Warface', start: '18:00', end: '19:00' },
           { name: 'Regain vs Rejecta', start: '19:00', end: '20:00' },
           { name: 'Radical Redemption - The Legacy', start: '20:00', end: '21:30' },
@@ -173,8 +172,8 @@ const FESTIVAL_DATA = {
           { name: 'Roosterz vs T.M.O.', start: '13:00', end: '14:00' },
           { name: 'Manifest Destiny vs Tharken vs Valhalla', start: '14:00', end: '15:00' },
           { name: 'F.Noize - Early Uptempo', start: '15:00', end: '16:00' },
-          { name: 'Lekkerfaces vs Satirized - The Opening', start: '16:00', end: '16:50' },
-          { name: 'BMBERJCK vs Revelation', start: '16:00', end: '17:00' }, // ⚠️ verify overlap
+          { name: 'Lekkerfaces vs Satirized - The Opening', start: '16:00', end: '16:30' },
+          { name: 'Complex - Rammeroni LIVE', start: '16:30', end: '17:00' },
           { name: 'Pizzeria LIVE - Happy Hour', start: '17:00', end: '17:30' },
           { name: 'Satirized vs Aversion LIVE', start: '17:30', end: '18:00' },
           { name: 'Lekkerfaces vs Sickmode', start: '18:00', end: '18:30' },
@@ -183,8 +182,7 @@ const FESTIVAL_DATA = {
           { name: 'Lekkerfaces pres. HYPER', start: '20:00', end: '20:30' },
           { name: 'Lekkerfaces vs Satirized vs Deadly Guns', start: '20:30', end: '21:30' },
           { name: 'Pinotello', start: '21:30', end: '22:30' },
-          { name: 'Mutilator - Rave Reactor', start: '22:30', end: '23:00' },
-          { name: 'Radical Redemption vs Regain - Closing', start: '23:00', end: '23:30' },
+          { name: 'Partyraiser vs Yoshiko', start: '22:30', end: '23:30' },
         ],
       },
       {
@@ -194,7 +192,7 @@ const FESTIVAL_DATA = {
         acts: [
           { name: 'DJ Contest', start: '12:00', end: '13:00' },
           { name: 'Sanctuary LIVE', start: '13:00', end: '13:30' },
-          { name: 'H4H Showcase (Udex, Rogue Zero, Dtakz & Deprived)', start: '13:30', end: '14:00' },
+          { name: 'H4H Showcase (Udex, Rogue Zero, Dtailz & Deprived)', start: '13:30', end: '14:00' },
           { name: 'Cryex - Resurgence LIVE Album Showcase', start: '14:00', end: '14:30' },
           { name: 'Deezl', start: '14:30', end: '15:30' },
           { name: 'Detailed LIVE', start: '15:30', end: '16:00' },
@@ -238,33 +236,36 @@ const FESTIVAL_DATA = {
           { name: 'Double Trouble vs Josha vs Latinity', start: '13:00', end: '14:00' },
           { name: 'Noise of Aggression - Aggression Therapy LIVE', start: '14:00', end: '14:30' },
           { name: 'Guiberz vs Silky Noize', start: '14:30', end: '15:30' },
-          { name: 'DMBC - Helot Night LIVE', start: '15:30', end: '16:00' },
+          { name: 'DMBC - Helst Night LIVE', start: '15:30', end: '16:00' },
           { name: 'Unlocked LIVE', start: '16:00', end: '16:30' },
-          { name: 'Bössels vs Samynator', start: '16:30', end: '17:30' },
+          { name: 'Bossels vs Samynator', start: '16:30', end: '17:30' },
           { name: 'Kili - Locked & Loaded', start: '17:30', end: '18:00' },
           { name: 'Akimbo vs Revealer', start: '18:00', end: '19:00' },
           { name: 'Angst voor Aalst LIVE', start: '19:00', end: '19:30' },
           { name: 'Deviation vs Eraized vs Screecher', start: '19:30', end: '20:30' },
           { name: 'Revellers vs Tharoza', start: '20:30', end: '21:30' },
-          { name: 'Missy vs Dimma', start: '21:30', end: '22:00' },
+          { name: 'Missy vs Dimma - Slopen de Tent LIVE', start: '21:30', end: '22:00' },
           { name: 'DJ Contest', start: '22:00', end: '23:00' },
         ],
       },
       {
         id: 7,
-        name: 'Karnaval Feestcafé',
+        name: 'Karnaval Feestcafe',
         host: '',
         acts: [
           { name: 'DJ Die Ene Sjors', start: '12:00', end: '15:30' },
-          { name: 'Outsiders', start: '15:30', end: '16:30' },
-          { name: 'Django Wagner', start: '16:30', end: '17:00' },
-          { name: 'Mental Theo', start: '17:00', end: '18:00' },
-          { name: 'Veul Gère', start: '18:00', end: '18:30' },
-          { name: 'Stuk', start: '18:30', end: '19:00' },
-          { name: 'Outsiders vs Da Tweekaz', start: '19:00', end: '20:00' },
-          { name: 'EZG LIVE', start: '20:00', end: '20:30' },
-          { name: 'The Darkraver vs The Purge', start: '20:30', end: '21:30' },
-          { name: 'Outsiders vs Korsakoff - Millennium', start: '21:30', end: '22:15' },
+          { name: 'Guus Doggen', start: '15:30', end: '16:00' },
+          { name: 'DJ Die Ene Sjors', start: '16:00', end: '17:00' },
+          { name: 'Jan Biggel', start: '17:00', end: '17:30' },
+          { name: 'DJ Mats', start: '17:30', end: '18:00' },
+          { name: 'Dries Roelvink', start: '18:00', end: '18:30' },
+          { name: 'DJ Mats', start: '18:30', end: '19:00' },
+          { name: 'Immer Hansi', start: '19:00', end: '19:30' },
+          { name: 'DJ Mats', start: '19:30', end: '20:15' },
+          { name: 'CV de Weggooiers', start: '20:15', end: '20:45' },
+          { name: 'DJ Mats', start: '20:45', end: '21:30' },
+          { name: 'Vieze Jack', start: '21:30', end: '22:00' },
+          { name: 'Special Krew', start: '22:00', end: '23:00' },
         ],
       },
       {
@@ -281,7 +282,7 @@ const FESTIVAL_DATA = {
           { name: 'Bounster', start: '17:30', end: '18:30' },
           { name: 'Unmute', start: '18:30', end: '19:30' },
           { name: 'DJ Contest', start: '19:30', end: '20:15' },
-          { name: 'Maintraxx vs D-Stroy', start: '20:15', end: '21:15' },
+          { name: 'Maintrex vs D-Stroy', start: '20:15', end: '21:15' },
           { name: 'Invated', start: '21:15', end: '22:00' },
           { name: 'Ijgenweis', start: '22:00', end: '23:00' },
         ],
@@ -301,7 +302,7 @@ const FESTIVAL_DATA = {
           { name: 'Adrenalize - VIBES', start: '19:00', end: '19:30' },
           { name: 'Wasted Penguinz', start: '19:30', end: '21:00' },
           { name: 'Atmozfears - Journey', start: '21:00', end: '22:00' },
-          { name: 'Ecstatic vs Galactixx', start: '22:00', end: '23:00' },
+          { name: 'Ecstatic vs Galactixx', start: '22:00', end: '23:30' },
         ],
       },
       {
@@ -334,13 +335,13 @@ const FESTIVAL_DATA = {
           { name: 'Gezellige Uptempo - Rise of Olympass', start: '13:00', end: '14:00' },
           { name: 'Jay Reeve vs Sound Rush', start: '14:00', end: '15:15' },
           { name: 'Galactixx LIVE', start: '15:15', end: '15:45' },
-          { name: 'Brennan Heart ft Villain - The Legacy Trip', start: '15:45', end: '16:45' },
-          { name: 'Act of Rage vs B-Front', start: '16:45', end: '17:30' },
+          { name: 'Brennan Heart ft Villain - present The Legacy Trip', start: '15:45', end: '16:45' },
+          { name: 'Act of Rage vs B-Front', start: '16:45', end: '17:45' },
           { name: 'Unresolved - Warbound LIVE', start: '17:45', end: '18:15' },
-          { name: '15 Years of Radical Redemption LIVE - Still The One Man Army', start: '18:15', end: '19:00' },
-          { name: 'BMBERJCK vs Revelation', start: '19:00', end: '19:45' },
+          { name: '15 Years of Radical Redemption LIVE - Still The One Man Army', start: '18:15', end: '19:15' },
+          { name: 'BMBERJCK vs Revelation - Ascension LIVE', start: '19:15', end: '19:45' },
           { name: 'Rebelion vs Warface - Journey', start: '19:45', end: '20:45' },
-          { name: 'Dual Damage pres. Built to Break LIVE', start: '21:00', end: '21:30' },
+          { name: 'Dual Damage pres. Built to Break LIVE', start: '20:45', end: '21:30' },
           { name: 'The Straikerz 777 LIVE', start: '21:30', end: '22:00' },
           { name: 'Paul Elstak', start: '22:00', end: '22:45' },
           { name: 'Endshow', start: '22:45', end: '23:00' },
@@ -357,7 +358,7 @@ const FESTIVAL_DATA = {
           { name: 'Outsiders', start: '15:30', end: '16:30' },
           { name: 'Django Wagner', start: '16:30', end: '17:00' },
           { name: 'Mental Theo', start: '17:00', end: '18:00' },
-          { name: 'Veul Gère', start: '18:00', end: '18:30' },
+          { name: 'Veul Gere', start: '18:00', end: '18:30' },
           { name: 'Stuk', start: '18:30', end: '19:00' },
           { name: 'Outsiders vs Da Tweekaz', start: '19:00', end: '20:00' },
           { name: 'EZG LIVE', start: '20:00', end: '20:30' },
@@ -375,7 +376,7 @@ const FESTIVAL_DATA = {
           { name: 'Aalst vs Dimma vs Udow', start: '14:30', end: '15:15' },
           { name: 'Pinotello', start: '15:15', end: '16:00' },
           { name: 'The Dark Horror vs Noxiouz - The Opening', start: '16:00', end: '16:30' },
-          { name: 'Bössels vs Missy', start: '16:30', end: '17:00' },
+          { name: 'Bossels vs Missy', start: '16:30', end: '17:00' },
           { name: 'The Dark Horror vs Slaughterhouse LIVE', start: '17:00', end: '17:45' },
           { name: 'Noxiouz vs Complex vs Kili', start: '17:45', end: '18:45' },
           { name: 'The Dark Horror vs Dimitri K vs Partyraiser', start: '18:45', end: '19:45' },
@@ -430,6 +431,7 @@ const FESTIVAL_DATA = {
           { name: 'Jeevee', start: '13:00', end: '14:00' },
           { name: 'Emas', start: '14:00', end: '15:00' },
           { name: 'Genius vs Nowaxx', start: '15:00', end: '16:00' },
+          { name: 'Francois vs Genius vs Nowaxx vs Jeevee', start: '16:00', end: '16:30' },
           { name: 'Francois', start: '16:30', end: '17:30' },
           { name: 'Potato vs Playboyz', start: '17:30', end: '18:30' },
           { name: 'Dr. Rude vs Ruthless', start: '18:30', end: '19:30' },
@@ -440,7 +442,7 @@ const FESTIVAL_DATA = {
       },
       {
         id: 7,
-        name: 'Karnaval Feestcafé',
+        name: 'Karnaval Feestcafe',
         host: '',
         acts: [
           { name: 'DJ Mats', start: '13:00', end: '15:00' },
@@ -480,7 +482,7 @@ const FESTIVAL_DATA = {
         acts: [
           { name: 'Piolini', start: '13:00', end: '13:45' },
           { name: 'Lieks', start: '13:45', end: '14:45' },
-          { name: 'Boëry', start: '14:45', end: '16:00' },
+          { name: 'Boery', start: '14:45', end: '16:00' },
           { name: 'BLNK vs Chapter V', start: '16:00', end: '17:00' },
           { name: 'TITI', start: '17:00', end: '18:00' },
           { name: 'Blurred Movement vs Ramon', start: '18:00', end: '19:00' },
@@ -495,10 +497,10 @@ const FESTIVAL_DATA = {
         host: 'Host: MC Barricade',
         acts: [
           { name: 'The Speed Team', start: '11:45', end: '13:00' },
-          { name: 'T.M.O. vs Bössels vs Eraized pres. Candy Shop LIVE', start: '15:00', end: '16:00' },
+          { name: 'T.M.O. vs Bossels vs Eraized pres. Candy Shop LIVE', start: '15:00', end: '16:00' },
           { name: 'GPF pres. - Going Apeshit', start: '16:00', end: '17:00' },
           { name: 'Aalst vs Tob-E vs Undivided', start: '17:30', end: '18:00' },
-          { name: 'Krach Crew (Hotseffow, RWF, vANE, Schlot)', start: '18:00', end: '18:45' },
+          { name: 'Krach Crew (Noiseflow, RWF, vANE, Schlot)', start: '18:00', end: '18:45' },
           { name: 'Cyber Gunz', start: '18:45', end: '19:30' },
         ],
       },
